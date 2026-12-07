@@ -1,0 +1,26 @@
+[package]
+name = "remote-log"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Remote logging client for embedded devices: queued NDJSON batches over any HTTP transport (no_std, ESP32-first)"
+license = "MIT"
+readme = "README.md"
+keywords = ["logging", "embedded", "no-std", "esp32", "http"]
+categories = ["development-tools::debugging", "embedded", "no-std"]
+
+[features]
+default = []
+# Blocking std::net TCP transport (host, ESP-IDF).
+std = []
+# `log` facade integration.
+log = ["dep:log", "dep:spin"]
+
+[dependencies]
+embedded-io = { version = "0.6", default-features = false }
+log = { version = "0.4", optional = true, default-features = false }
+spin = { version = "0.9", optional = true }
+
+# Doctests and unit tests need the trait definitions in scope.
+[dev-dependencies]
+embedded-io = "0.6"
